@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1d4d">
+<title>Arizalar — Deutsch School</title>
+<style>
+:root{--blue:#2b66f5;--navy:#0c1d4d;--ink:#0e1a3a;--muted:#6b7694;--line:#dfe5f3;--bg:#f3f5fb;--err:#d12b45;--ok:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+.top .row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.top h1{font-size:18px;margin:0;flex:1}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;height:38px;padding:0 12px;font-weight:600;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.login{max-width:380px;margin:12vh auto 0;background:#fff;border-radius:24px;padding:26px;box-shadow:0 20px 50px -30px rgba(14,26,90,.5)}
+.login h2{margin:0 0 4px;font-size:22px}.login p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.inp{width:100%;height:52px;border:2px solid var(--line);border-radius:16px;padding:0 14px;font-size:16px;background:#fff}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(43,102,245,.14)}
+.btn{width:100%;height:52px;margin-top:12px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.msg{color:var(--err);font-size:14px;font-weight:600;min-height:1.3em;margin:10px 2px 0}
+.tools{display:flex;gap:8px;margin:2px 0 10px}
+.tools .inp{height:46px;flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip b{opacity:.75;font-weight:700;margin-left:4px}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;border:2px solid transparent;box-shadow:0 10px 30px -22px rgba(14,26,90,.5)}
+.card.new{border-color:rgba(43,102,245,.35)}
+.card .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-weight:800;font-size:18px;word-break:break-word}
+.time{color:var(--muted);font-size:13px;white-space:nowrap;padding-top:3px}
+.tel{display:inline-block;margin:6px 0 4px;font-weight:800;font-size:20px;color:var(--blue);text-decoration:none}
+.dup{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:8px;padding:2px 8px;vertical-align:middle}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tag{background:#eef3ff;color:#27408f;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
+.acts{display:grid;grid-template-columns:1fr auto;gap:8px}
+select.st{height:44px;border:2px solid var(--line);border-radius:14px;padding:0 10px;background:#fff;font-weight:700}
+select.st.s-new{color:var(--blue)}select.st.s-called{color:#b45309}select.st.s-enrolled{color:var(--ok)}select.st.s-rejected{color:var(--err)}
+.del{height:44px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:0 14px;font-weight:700;color:var(--muted);cursor:pointer}
+.del.sure{background:var(--err);border-color:var(--err);color:#fff}
+.note{width:100%;height:42px;margin-top:8px;border:2px solid var(--line);border-radius:14px;padding:0 12px;font-size:14px}
+.note:focus{outline:none;border-color:var(--blue)}
+.empty{text-align:center;color:var(--muted);padding:50px 10px}
+.foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:4px 2px 12px}
+.link{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="loginV" class="login" hidden>
+  <h2>Deutsch School</h2>
+  <p>Arizalar paneli. Parolni kiriting.</p>
+  <form id="lf"><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Parol">
+  <button class="btn" id="lb" type="submit">Kirish</button></form>
+  <p class="msg" id="lm"></p>
+</div>
+
+<div id="appV" hidden>
+  <div class="top"><div class="row"><h1>Arizalar</h1><button class="ib" id="rf" type="button">Yangilash</button><button class="ib" id="lo" type="button">Chiqish</button></div></div>
+  <div class="wrap">
+    <div class="tools"><input class="inp" id="q" type="search" placeholder="Ism yoki telefon bo‘yicha qidirish"></div>
+    <div class="chips" id="chips"></div>
+    <div class="foot"><span id="cnt"></span><button class="link" id="csv" type="button">CSV yuklab olish</button></div>
+    <div id="list"></div>
+    <p class="msg" id="em"></p>
+  </div>
+</div>
+
+<script>
+// Worker manzili (worker.js deploy qilgandan keyin yoziladi), oxirida / bo‘lmasin
+var API = "";
+
+var $ = function(id){ return document.getElementById(id); };
+var STS = [["new","Yangi"],["called","Bog’lanildi"],["enrolled","Yozildi"],["rejected","Rad etildi"]];
+var SN = {}; STS.forEach(function(s){ SN[s[0]] = s[1]; });
+var items = [], filter = "all", pass = "", timer = null, lastNew = -1;
+
+function call(path, opt){
+  opt = opt || {};
+  return fetch(API + path, {
+    method: opt.body ? "POST" : "GET",
+    headers: Object.assign({"Authorization":"Bearer " + pass}, opt.body ? {"Content-Type":"application/json"} : {}),
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  }).then(function(r){
+    if(r.status === 401){ var e = new Error("auth"); e.auth = true; throw e; }
+    return r.json();
+  });
+}
+function h(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function fmtTime(ts){
+  try{ return new Date(ts).toLocaleString("uz-UZ", {timeZone:"Asia/Tashkent", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false}); }
+  catch(_){ return new Date(ts).toLocaleString(); }
+}
+
+function showLogin(msg){
+  $("appV").hidden = true; $("loginV").hidden = false; $("lm").textContent = msg || "";
+  clearInterval(timer); $("pw").focus();
+}
+function showApp(){ $("loginV").hidden = true; $("appV").hidden = false; }
+
+function load(quiet){
+  if(!API){ showLogin("Panel hali ulanmagan: admin.html ichida API manzili yozilmagan."); return Promise.resolve(); }
+  return call("/admin/list").then(function(d){
+    if(!d.ok) throw new Error("bad");
+    items = d.items; showApp(); render(); $("em").textContent = "";
+    clearInterval(timer); timer = setInterval(function(){ load(true); }, 30000);
+  }).catch(function(e){
+    if(e.auth){ sessionStorage.removeItem("dsp"); pass = ""; showLogin("Parol noto‘g‘ri."); return; }
+    if(!quiet){ if($("appV").hidden) showLogin("Serverga ulanib bo‘lmadi."); else $("em").textContent = "Yangilab bo‘lmadi. Internetni tekshiring."; }
+  });
+}
+
+function counts(){
+  var c = {all: items.length}; STS.forEach(function(s){ c[s[0]] = 0; });
+  items.forEach(function(it){ c[it.status] = (c[it.status]||0) + 1; });
+  return c;
+}
+function render(){
+  var c = counts(), chips = $("chips"); chips.textContent = "";
+  [["all","Hammasi"]].concat(STS).forEach(function(s){
+    var b = h("button","chip" + (filter===s[0] ? " on":"")); b.type = "button";
+    b.appendChild(document.createTextNode(s[1])); b.appendChild(h("b",null,c[s[0]]||0));
+    b.onclick = function(){ filter = s[0]; render(); }; chips.appendChild(b);
+  });
+  document.title = (c["new"] ? "(" + c["new"] + ") " : "") + "Arizalar — Deutsch School";
+
+  var q = $("q").value.trim().toLowerCase(), qd = q.replace(/\D/g,"");
+  var phones = {}; items.forEach(function(it){ phones[it.tel] = (phones[it.tel]||0) + 1; });
+  var rows = items.filter(function(it){
+    if(filter !== "all" && it.status !== filter) return false;
+    if(!q) return true;
+    return it.ism.toLowerCase().indexOf(q) > -1 || (qd && it.tel.replace(/\D/g,"").indexOf(qd) > -1);
+  });
+  $("cnt").textContent = rows.length + " ta ariza";
+  var list = $("list"); list.textContent = "";
+  if(!rows.length){ list.appendChild(h("div","empty", items.length ? "Hech narsa topilmadi." : "Hali ariza yo‘q.")); return; }
+  rows.forEach(function(it){ list.appendChild(card(it, phones[it.tel] > 1)); });
+}
+
+function card(it, dup){
+  var el = h("div","card" + (it.status==="new" ? " new":""));
+  var top = h("div","h"); top.appendChild(h("div","name",it.ism)); top.appendChild(h("div","time",fmtTime(it.ts))); el.appendChild(top);
+  var a = h("a","tel",it.tel); a.href = "tel:" + it.tel.replace(/\s/g,""); el.appendChild(a);
+  if(dup) el.appendChild(h("span","dup","takroriy"));
+  var meta = h("div","meta");
+  ["Sinf: " + it.sinf, "Nemis tili: " + it.daraja, it.viloyat, "Yotoqxona: " + it.yotoqxona].forEach(function(t){ meta.appendChild(h("span","tag",t)); });
+  el.appendChild(meta);
+  var acts = h("div","acts");
+  var sel = h("select","st s-" + it.status);
+  STS.forEach(function(s){ var o = h("option",null,s[1]); o.value = s[0]; if(s[0]===it.status) o.selected = true; sel.appendChild(o); });
+  sel.onchange = function(){
+    var prev = it.status; it.status = sel.value;
+    call("/admin/update", {body:{id:it.id, status:sel.value}}).then(function(d){ if(!d.ok) throw 0; render(); })
+      .catch(function(){ it.status = prev; $("em").textContent = "Holatni saqlab bo‘lmadi."; render(); });
+  };
+  var del = h("button","del","O‘chirish"); del.type = "button";
+  del.onclick = function(){
+    if(!del.classList.contains("sure")){ del.classList.add("sure"); del.textContent = "Aniqmi?"; setTimeout(function(){ del.classList.remove("sure"); del.textContent = "O‘chirish"; }, 3000); return; }
+    call("/admin/delete", {body:{id:it.id}}).then(function(d){ if(!d.ok) throw 0; items = items.filter(function(x){ return x.id !== it.id; }); render(); })
+      .catch(function(){ $("em").textContent = "O‘chirib bo‘lmadi."; });
+  };
+  acts.appendChild(sel); acts.appendChild(del); el.appendChild(acts);
+  var note = h("input","note"); note.type = "text"; note.maxLength = 300; note.placeholder = "Izoh (masalan: ertaga qo‘ng‘iroq qilish)"; note.value = it.note || "";
+  note.onchange = function(){
+    call("/admin/update", {body:{id:it.id, note:note.value}}).then(function(d){ if(!d.ok) throw 0; it.note = note.value.trim(); })
+      .catch(function(){ $("em").textContent = "Izohni saqlab bo‘lmadi."; });
+  };
+  el.appendChild(note);
+  return el;
+}
+
+function csvCell(v){ v = String(v == null ? "" : v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; }
+$("csv").onclick = function(){
+  var head = ["Vaqt","Ism","Telefon","Sinf","Nemis tili","Viloyat","Yotoqxona","Holat","Izoh"];
+  var rows = items.map(function(it){ return [fmtTime(it.ts),it.ism,it.tel,it.sinf,it.daraja,it.viloyat,it.yotoqxona,SN[it.status]||it.status,it.note||""].map(csvCell).join(","); });
+  var blob = new Blob(["\ufeff" + [head.map(csvCell).join(",")].concat(rows).join("\r\n")], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "arizalar.csv"; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+$("q").oninput = render;
+$("rf").onclick = function(){ load(false); };
+$("lo").onclick = function(){ sessionStorage.removeItem("dsp"); pass = ""; items = []; $("pw").value = ""; showLogin(""); };
+$("lf").onsubmit = function(e){
+  e.preventDefault(); pass = $("pw").value; if(!pass) return;
+  $("lb").disabled = true; $("lm").textContent = "";
+  try{ sessionStorage.setItem("dsp", pass); }catch(_){}
+  load(false).then(function(){ $("lb").disabled = false; });
+};
+
+try{ pass = sessionStorage.getItem("dsp") || ""; }catch(_){}
+if(pass) load(false); else showLogin("");
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 //   ALLOWED_ORIGIN (Text, ixtiyoriy) — sayt manzili, masalan https://sizning-sayt.uz
 
 const MAX = { ism: 60, tel: 20, sinf: 20, daraja: 30, viloyat: 30, yotoqxona: 20 };
-const SINF = ["5","6","7","8","9","10","11","Bitirganman"];
+const SINF = ["10","11"];
 const DARAJA = ["Boshlang’ich (0)","A1","A2","B1","B2"];
 const YOT = ["Ha, kerak","Yo’q"];
 const STATUS = ["new","called","enrolled","rejected"];

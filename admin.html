@@ -111,7 +111,7 @@ function load(quiet){
     items = d.items; showApp(); render(); $("em").textContent = "";
     clearInterval(timer); timer = setInterval(function(){ load(true); }, 30000);
   }).catch(function(e){
-    if(e.auth){ sessionStorage.removeItem("dsp"); pass = ""; showLogin("Parol noto‘g‘ri."); return; }
+    if(e.auth){ localStorage.removeItem("dsp"); pass = ""; showLogin("Parol noto‘g‘ri."); return; }
     if(!quiet){ if($("appV").hidden) showLogin("Serverga ulanib bo‘lmadi."); else $("em").textContent = "Yangilab bo‘lmadi. Internetni tekshiring."; }
   });
 }
@@ -185,15 +185,15 @@ $("csv").onclick = function(){
 };
 $("q").oninput = render;
 $("rf").onclick = function(){ load(false); };
-$("lo").onclick = function(){ sessionStorage.removeItem("dsp"); pass = ""; items = []; $("pw").value = ""; showLogin(""); };
+$("lo").onclick = function(){ localStorage.removeItem("dsp"); pass = ""; items = []; $("pw").value = ""; showLogin(""); };
 $("lf").onsubmit = function(e){
   e.preventDefault(); pass = $("pw").value; if(!pass) return;
   $("lb").disabled = true; $("lm").textContent = "";
-  try{ sessionStorage.setItem("dsp", pass); }catch(_){}
+  try{ localStorage.setItem("dsp", pass); }catch(_){}
   load(false).then(function(){ $("lb").disabled = false; });
 };
 
-try{ pass = sessionStorage.getItem("dsp") || ""; }catch(_){}
+try{ pass = localStorage.getItem("dsp") || ""; }catch(_){}
 if(pass) load(false); else showLogin("");
 </script>
 </body>
